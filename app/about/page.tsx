@@ -6,6 +6,7 @@ import { Footer } from "@/components/footer"
 import { FadeInUp, ZoomIn, SlideInRight } from "@/components/scroll-animations"
 import { useEffect, useState } from "react"
 import { Award, Users, Briefcase } from "lucide-react"
+import Image from "next/image"
 
 function Counter({ end, label }: { end: number; label: string }) {
   const [count, setCount] = useState(0)
@@ -64,11 +65,18 @@ export default function About() {
                 <div className="relative">
                   <div className="absolute inset-0 bg-gradient-to-br from-red-600 to-red-400 rounded-full opacity-20 blur-3xl"></div>
                   <div className="relative w-64 h-64 md:w-80 md:h-80 bg-gradient-to-br from-gray-100 to-gray-50 rounded-full border-4 border-red-600 flex items-center justify-center shadow-2xl hover:shadow-3xl transition-shadow duration-300">
-                    <div className="text-center">
+                    {/* <div className="text-center">
                       <p className="font-poppins font-bold text-gray-900 text-2xl">Olatona</p>
                       <p className="font-inter text-gray-600">Creative Designer</p>
-                    </div>
+                    </div> */}
+                   
                   </div>
+                   <Image 
+                      src="/about_img2.jpg"
+                      alt="Olatona Profile"
+                      fill
+                      className="object-cover rounded-full border-4 border-red-600"
+                    />
                 </div>
               </div>
             </ZoomIn>

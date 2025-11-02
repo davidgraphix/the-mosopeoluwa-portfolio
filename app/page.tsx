@@ -7,6 +7,7 @@ import { Typewriter } from "@/components/typewriter"
 import { FadeInUp, ZoomIn, SlideInLeft, SlideInRight } from "@/components/scroll-animations"
 import Link from "next/link"
 import { ArrowRight, Sparkles, Zap, Target } from "lucide-react"
+import Image from "next/image"
 
 export default function Home() {
   const typewriterWords = ["Creative Graphic Designer", "Brand & Media Strategist", "Content Creator", "Visual-Grapher"]
@@ -54,15 +55,21 @@ export default function Home() {
             {/* Right Visual */}
             <SlideInRight delay={200}>
               <div className="hidden lg:flex items-center justify-center">
-                <div className="relative w-80 h-80">
+                <div className="relative w-95 h-95">
                   <div className="absolute inset-0 bg-gradient-to-br from-red-600 to-red-400 rounded-3xl opacity-20 blur-3xl animate-pulse"></div>
                   <div className="absolute inset-0 bg-gradient-to-br from-blue-900 to-blue-700 rounded-3xl opacity-10 blur-2xl"></div>
-                  <div className="relative w-full h-full bg-gradient-to-br from-gray-100 to-gray-50 rounded-3xl flex items-center justify-center border border-gray-200 shadow-2xl hover:shadow-3xl transition-shadow duration-300">
+                  {/* <div className="relative w-full h-full bg-gradient-to-br from-gray-100 to-gray-50 rounded-3xl flex items-center justify-center border border-gray-200 shadow-2xl hover:shadow-3xl transition-shadow duration-300">
                     <div className="text-center">
                       <Sparkles className="w-16 h-16 text-red-600 mx-auto mb-4 animate-bounce" />
                       <p className="font-poppins font-bold text-gray-900">Creative Excellence</p>
                     </div>
-                  </div>
+                  </div> */}
+                  <Image
+                    src="/hero_img.jpg"
+                    alt="Hero Image"
+                    fill
+                    className="object-cover rounded-3xl border border-gray-200 shadow-2xl hover:shadow-3xl transition-shadow duration-300"
+                  />
                 </div>
               </div>
             </SlideInRight>

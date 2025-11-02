@@ -3,6 +3,7 @@
 import { useState, useEffect } from "react"
 import Link from "next/link"
 import { Menu, X } from "lucide-react"
+import Image from "next/image"
 
 export function Navigation() {
   const [isOpen, setIsOpen] = useState(false)
@@ -34,10 +35,14 @@ export function Navigation() {
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
         <div className="flex justify-between items-center h-16">
           {/* Logo */}
-          <Link href="/" className="flex items-center gap-2">
-            <div className="w-10 h-10 bg-red-600 rounded-full flex items-center justify-center">
-              <span className="text-white font-poppins font-bold text-lg">M</span>
-            </div>
+          <Link href="/" className="flex items-center gap-1">
+              <Image
+                src="/mo-2.png"
+                alt="Logo"
+                width={160}
+                height={160}
+                className="rounded-full"
+              />
             <span className="font-poppins font-bold text-lg text-gray-900 hidden sm:inline">The Mosopeoluwa</span>
           </Link>
 
