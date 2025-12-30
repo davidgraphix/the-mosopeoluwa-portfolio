@@ -2,6 +2,7 @@
 
 import { useState } from "react"
 import { X } from "lucide-react"
+import Image from "next/image"
 
 interface PortfolioItem {
   id: number
@@ -48,20 +49,15 @@ export function PortfolioLightbox({ items }: PortfolioLightboxProps) {
             onClick={() => setSelectedItem(item)}
             className="group cursor-pointer relative overflow-hidden rounded-2xl bg-gray-100 aspect-square hover:shadow-2xl transition-all duration-300"
           >
-            <div className="absolute inset-0 bg-gradient-to-br from-gray-200 to-gray-300 flex items-center justify-center">
+            {/* <div className="absolute inset-0 bg-gradient-to-br from-gray-200 to-gray-300 flex items-center justify-center">
               <div className="text-center">
                 <p className="font-poppins font-bold text-gray-900 text-lg">{item.title}</p>
                 <p className="font-inter text-gray-600 text-sm">{item.category}</p>
               </div>
-            </div>
+            </div> */}
 
             {/* Overlay */}
-            <div className="absolute inset-0 bg-black bg-opacity-0 group-hover:bg-opacity-60 transition-all duration-300 flex items-center justify-center">
-              <div className="opacity-0 group-hover:opacity-100 transition-opacity duration-300">
-                <p className="font-poppins font-bold text-white text-center">{item.title}</p>
-                <p className="font-inter text-gray-200 text-sm text-center mt-2">{item.category}</p>
-              </div>
-            </div>
+            <Image src={item.image} alt={item.title} fill className="object-cover" />
           </div>
         ))}
       </div>
@@ -89,9 +85,7 @@ export function PortfolioLightbox({ items }: PortfolioLightboxProps) {
             {/* Content */}
             <div className="p-8">
               <div className="mb-6 bg-gradient-to-br from-gray-100 to-gray-200 rounded-xl aspect-video flex items-center justify-center">
-                <div className="text-center">
-                  <p className="font-poppins font-bold text-gray-900 text-2xl">{selectedItem.title}</p>
-                </div>
+                <Image src={selectedItem.image} alt={selectedItem.title} width={500} height={500} className="object-cover" />
               </div>
 
               <div className="space-y-4">
